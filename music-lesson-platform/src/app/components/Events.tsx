@@ -1,58 +1,12 @@
 'use client';
 
 import { Calendar, MapPin, Users, ArrowRight, Music, Mic, Headphones, Guitar,  Drum } from 'lucide-react';
+import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
 
 const allEvents = [
-  {
-    id: 1,
-    date: 'SEP 25',
-    title: 'Piano Masterclass with Maestro',
-    description: 'Advanced piano techniques with award-winning concert pianist, Dr. Elena Rodriguez.',
-    location: 'Sydney Conservatorium • Hall A',
-    attendees: '35 registered',
-    color: 'bg-blue-100 text-blue-700',
-    icon: Music,
-    instrument: 'Piano',
-    level: 'Intermediate to Advanced',
-    price: '$65',
-    status: 'past',
-    image: '/images/events/piano-workshop.jpg',
-    category: 'Masterclass',
-  },
-  {
-    id: 2,
-    date: 'OCT 08',
-    title: 'Jazz Improvisation Workshop',
-    description: 'Learn jazz improvisation techniques for guitar, saxophone, and piano players.',
-    location: 'Melbourne Jazz Centre',
-    attendees: '68 registered',
-    color: 'bg-green-100 text-green-700',
-    icon: Guitar,
-    instrument: 'Guitar/Sax/Piano',
-    level: 'All Levels',
-    price: '$49',
-    status: 'past',
-    image: '/images/events/jazz-workshop.jpg',
-    category: 'Workshop',
-  },
-  {
-    id: 3,
-    date: 'OCT 15',
-    title: 'Future of Music Education Forum',
-    description: 'Discussion on digital transformation in music education and teaching methodologies.',
-    location: 'Online • Live Stream',
-    attendees: '120 registered',
-    color: 'bg-purple-100 text-purple-700',
-    icon: Headphones,
-    instrument: 'All Instruments',
-    level: 'Teachers',
-    price: 'Free',
-    status: 'past',
-    image: '/images/events/music-forum.jpg',
-    category: 'Forum',
-  },
+  
   {
     id: 4,
     date: 'NOV 02',
@@ -102,28 +56,12 @@ const allEvents = [
     image: '/images/events/drum-workshop.jpg',
     category: 'Workshop',
   },
-  {
-    id: 8,
-    date: 'FEB 22',
-    title: 'Music Theory Bootcamp',
-    description: 'Comprehensive music theory course for all instruments and skill levels.',
-    location: 'Online • Live Interactive',
-    attendees: '156 registered',
-    color: 'bg-teal-100 text-teal-700',
-    icon: Music,
-    instrument: 'All Instruments',
-    level: 'All Levels',
-    price: '$45',
-    status: 'upcoming',
-    image: '/images/events/theory-bootcamp.jpg',
-    category: 'Bootcamp',
-  },
 ];
 
 const categoryFilters = ['All', 'Workshop', 'Masterclass', 'Seminar', 'Intensive', 'Bootcamp', 'Forum'];
 const statusFilters = ['All', 'Upcoming', 'Past'];
 
-export default function Events() {
+export default function Events({ showAll = false }: { showAll?: boolean }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [selectedStatus, setSelectedStatus] = useState('All');
 
@@ -151,7 +89,7 @@ export default function Events() {
         </div>
 
         {/* Filter Section */}
-        <div className="mb-12 bg-white rounded-2xl p-6 shadow-sm border border-gray-200">
+        {/* <div className="mb-12 bg-white rounded-2xl p-6 shadow-sm border border-gray-200">
           <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
             <div>
               <h3 className="text-lg font-semibold text-gray-900 mb-3">Filter Events</h3>
@@ -189,11 +127,10 @@ export default function Events() {
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
-        {/* Events Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
-          {filteredEvents.map((event) => {
+          {filteredEvents.slice(0, showAll ? undefined : 3).map((event) => {
             const EventIcon = event.icon;
             return (
               <div
@@ -278,62 +215,19 @@ export default function Events() {
             );
           })}
         </div>
+        
+        {!showAll && (
+          <div className="text-center">
+            <Link 
+              href="/events" 
+              className="inline-flex items-center justify-center px-8 py-3 text-base font-semibold text-white transition-all duration-200 bg-indigo-600 rounded-full hover:bg-indigo-500 hover:shadow-lg hover:-translate-y-0.5"
+            >
+              View All Events
+              <ArrowRight className="ml-2 h-5 w-5" />
+            </Link>
+          </div>
+        )}
 
-        {/* Event Statistics */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          <div className="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-2xl p-6 border border-blue-100">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-2xl font-bold text-gray-900">{upcomingEvents.length}</div>
-                <div className="text-gray-600">Upcoming Events</div>
-              </div>
-              <Calendar className="h-12 w-12 text-blue-400" />
-            </div>
-          </div>
-          
-          <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border border-green-100">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-2xl font-bold text-gray-900">{pastEvents.length}</div>
-                <div className="text-gray-600">Past Events</div>
-              </div>
-              <Music className="h-12 w-12 text-green-400" />
-            </div>
-          </div>
-          
-          <div className="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border border-purple-100">
-            <div className="flex items-center justify-between">
-              <div>
-                <div className="text-2xl font-bold text-gray-900">8+</div>
-                <div className="text-gray-600">Music Categories</div>
-              </div>
-              <Users className="h-12 w-12 text-purple-400" />
-            </div>
-          </div>
-        </div>
-
-        {/* Newsletter Signup */}
-        {/* <div className="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-2xl p-8 text-center">
-          <h3 className="text-2xl font-bold text-white mb-4">Never Miss a Music Event</h3>
-          <p className="text-indigo-100 mb-6 max-w-2xl mx-auto">
-            Subscribe to our newsletter and get notified about new workshops, masterclasses, and special events.
-          </p>
-          <form className="max-w-md mx-auto">
-            <div className="flex gap-3">
-              <input
-                type="email"
-                placeholder="Your email address"
-                className="flex-grow px-4 py-3 rounded-lg bg-white/10 backdrop-blur-sm border border-white/20 text-white placeholder-indigo-200 focus:outline-none focus:border-white"
-              />
-              <button
-                type="submit"
-                className="px-6 py-3 bg-white text-indigo-600 font-semibold rounded-lg hover:bg-gray-100 transition-colors"
-              >
-                Subscribe
-              </button>
-            </div>
-          </form>
-        </div> */}
       </div>
     </section>
   );
