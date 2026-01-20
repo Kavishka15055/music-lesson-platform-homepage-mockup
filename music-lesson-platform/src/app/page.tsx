@@ -1,8 +1,6 @@
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Features from './components/Features';
-import Roadmap from './components/Roadmap';
-import Architecture from './components/Architecture';
 import Events from './components/Events';
 import Footer from './components/Footer';
 
@@ -13,8 +11,6 @@ export default function Home() {
       <main className="flex-grow">
         <Hero />
         <Features />
-        {/* <Roadmap /> */}
-        {/* <Architecture /> */}
         <Events />
       </main>
       <Footer />

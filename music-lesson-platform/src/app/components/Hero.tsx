@@ -7,17 +7,14 @@ export default function Hero() {
   const [isPlaying, setIsPlaying] = useState(false);
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-50 via-white to-purple-50 py-20 sm:py-32">
-      <div className="absolute inset-0 bg-grid-slate-100 [mask-image:linear-gradient(0deg,white,rgba(255,255,255,0.6))] -z-10" />
+    <section className="relative overflow-hidden bg-gradient-to-br from-indigo-300 via-white to-blue-200 py-20 sm:py-32">
+      <div className="absolute inset-0 bg-grid-slate-100  -z-10" />
       
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left Content */}
           <div className="space-y-8">
-            {/* <div className="inline-flex items-center rounded-full bg-indigo-100 px-4 py-2 text-sm font-medium text-indigo-700">
-              <Star className="mr-2 h-4 w-4" />
-              Trusted by 5,000+ students
-            </div> */}
+            
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 leading-tight">
               Master New Skills
@@ -25,24 +22,19 @@ export default function Hero() {
             </h1>
 
             <p className="text-lg text-gray-600 max-w-2xl">
-              Join an interactive community of learners and educators. Real-time video lessons, 
-              integrated scheduling, and global payment support—all in one place.
+              Join Australia's premier online music academy. Live one-on-one lessons, 
+              interactive sheet music, practice tools, and performance opportunities all 
+              designed to help you grow as a musician
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
+            <div className="flex flex-col sm:flex-row gap-4 ">
               <a
                 href="/register"
                 className="inline-flex items-center justify-center rounded-lg bg-indigo-600 px-8 py-3 text-base font-semibold text-white shadow-sm hover:bg-indigo-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-600"
               >
-                Become a Student
+                Get Started
               </a>
-              <button
-                onClick={() => setIsPlaying(!isPlaying)}
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-8 py-3 text-base font-semibold text-gray-900 shadow-sm hover:bg-gray-50"
-              >
-                <Play className="h-5 w-5" />
-                Watch Demo
-              </button>
+              
             </div>
 
             {/* Stats */}

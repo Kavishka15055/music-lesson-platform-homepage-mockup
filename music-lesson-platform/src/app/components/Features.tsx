@@ -1,4 +1,4 @@
-import { Video, Calendar, CreditCard, Users, Shield, Zap } from 'lucide-react';
+import { Video, Calendar, CreditCard, Users, Shield, Zap, Headphones, Award } from 'lucide-react';
 
 const features = [
   {
@@ -20,22 +20,24 @@ const features = [
     color: 'bg-purple-100 text-purple-600',
   },
   {
-    icon: Users,
-    title: 'Role Management',
-    description: 'Separate dashboards for Students, Teachers, Parents, and Administrators.',
-    color: 'bg-amber-100 text-amber-600',
-  },
-  {
-    icon: Shield,
-    title: 'Enterprise Security',
-    description: 'JWT authentication, role-based access control, and data encryption.',
+    icon: Headphones,
+    title: 'Practice Room Recording',
+    description: 'Record your practice sessions and get AI-powered feedback on timing and pitch.',
     color: 'bg-red-100 text-red-600',
   },
+   {
+    icon: Users,
+    title: 'Music Community',
+    description: 'Connect with other musicians, join ensembles, and participate in group classes.',
+    color: 'bg-teal-100 text-teal-600',
+
+  },
   {
-    icon: Zap,
-    title: 'High Performance',
-    description: 'Built with Next.js 14 for optimal speed and SEO performance.',
-    color: 'bg-indigo-100 text-indigo-600',
+    icon: Award,
+    title: 'Certified Teachers',
+    description: 'All teachers are certified professionals with background checks and teaching credentials.',
+    color: 'bg-pink-100 text-pink-600',
+
   },
 ];
 

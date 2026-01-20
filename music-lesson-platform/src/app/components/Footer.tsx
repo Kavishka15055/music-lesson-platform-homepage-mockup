@@ -1,12 +1,6 @@
 import { Facebook, Twitter, Instagram, Youtube, Shield, Globe } from 'lucide-react';
 
 export default function Footer() {
-  const platformLinks = [
-    { label: 'Browse Courses', href: '/courses' },
-    { label: 'Video Tools', href: '/features/video' },
-    { label: 'Scheduling', href: '/features/scheduling' },
-    { label: 'Payments', href: '/features/payments' },
-  ];
 
   const companyLinks = [
     { label: 'About Us', href: '/about' },
@@ -25,7 +19,7 @@ export default function Footer() {
   return (
     <footer className="bg-gray-900 text-gray-300">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {/* Brand */}
           <div className="space-y-4">
             <div className="flex items-center space-x-2">
@@ -54,24 +48,7 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Platform Links */}
-          <div>
-            <h3 className="text-white font-semibold text-lg mb-4">Platform</h3>
-            <ul className="space-y-3">
-              {platformLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="text-gray-400 hover:text-white transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
 
-          {/* Company Links */}
           <div>
             <h3 className="text-white font-semibold text-lg mb-4">Company</h3>
             <ul className="space-y-3">
